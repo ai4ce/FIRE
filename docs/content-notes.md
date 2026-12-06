@@ -25,15 +25,15 @@ Real-world evaluation uses ten trials per tool: 60 trials in total. In-domain ab
 
 The website is public-facing. The manuscript files and research implementation are intentionally excluded.
 
-## First-screen montage
+## First-screen video excerpts
 
-The 12-second montage is a presentation excerpt from the supplied real-robot recordings. It uses one complete 640 × 360 quadrant from each recording and stacks the four crops into one 1280 × 720 video. All panels retain normal forward playback speed. The original full recordings remain accessible below it.
+The first screen uses four independent 12-second excerpts from the supplied real-robot recordings. Each uses one complete 640 × 360 quadrant, retaining normal forward playback speed. They appear in a horizontal strip; full recordings remain available in the expandable Real-world deployment section. The earlier four-panel montage is retained as an unused asset for existing cached pages.
 
-| Panel | Tool | Source recording | Source quadrant | Excerpt |
+| Clip | Tool | Source recording | Source quadrant | Excerpt |
 | --- | --- | --- | --- | --- |
-| Top left | Pliers | pliers-reorientation.mp4 | Top left | 12–24 s |
-| Top right | Marker | tools-and-slender-objects.mp4 | Bottom left | 0–12 s |
-| Bottom left | Phone | flat-object-reorientation.mp4 | Top right | 2–14 s |
-| Bottom right | Spray bottle | bottle-shaped-object.mp4 | Bottom right | 8–20 s |
+| hero-pliers | Pliers | pliers-reorientation.mp4 | Top left | 12–24 s |
+| hero-marker | Marker | tools-and-slender-objects.mp4 | Bottom left | 0–12 s |
+| hero-phone | Phone | flat-object-reorientation.mp4 | Top right | 2–14 s |
+| hero-spray | Spray bottle | bottle-shaped-object.mp4 | Bottom right | 8–20 s |
 
 Research copy is quoted from the manuscript’s abstract, introduction, method headings, teaser caption, experimental results, and limitations. Formula markup, capitalization, and dash typography are normalized for HTML; the future code-release sentence is omitted. No new scientific slogans or conclusions are introduced.

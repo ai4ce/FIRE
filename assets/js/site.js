@@ -14,56 +14,45 @@
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // A single precomposed real-robot video keeps all four panels in sync.
-  const heroVideo = document.getElementById('hero-video');
-  const heroToggle = document.getElementById('hero-toggle');
-  const heroPlay = document.getElementById('hero-play');
-  let heroWantsPlayback = !reducedMotion.matches;
-  let heroVisible = true;
-  let heroAutomaticPause = false;
-  function updateHeroControls() {
-    heroToggle.textContent = heroVideo.paused ? 'Play' : 'Pause';
-    heroToggle.setAttribute('aria-label', heroVideo.paused ? 'Play video' : 'Pause video');
-    heroPlay.hidden = !heroVideo.paused;
+  const strip = document.getElementById('showcase-strip');
+  const showcaseVideos = [...document.querySelectorAll('.showcase-video')];
+  const showcaseToggle = document.getElementById('showcase-toggle');
+  const visibleClips = new Set();
+  let showcasePlaying = !reducedMotion.matches;
+  function syncShowcase() {
+    showcaseToggle.classList.toggle('is-paused', !showcasePlaying);
+    showcaseToggle.setAttribute('aria-label', showcasePlaying ? 'Pause videos' : 'Play videos');
+    showcaseVideos.forEach(video => {
+      if (showcasePlaying && visibleClips.has(video) && !document.hidden) {
+        if (video.dataset.src) { video.src = video.dataset.src; delete video.dataset.src; }
+        video.play().catch(() => { showcasePlaying = false; syncShowcase(); });
+      } else video.pause();
+    });
   }
-  function pauseHero() {
-    if (!heroVideo.paused) { heroAutomaticPause = true; heroVideo.pause(); }
+  const clipObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.intersectionRatio >= 0.6) visibleClips.add(entry.target);
+      else visibleClips.delete(entry.target);
+    });
+    syncShowcase();
+  }, {threshold:[0,0.6]});
+  showcaseVideos.forEach(video => clipObserver.observe(video));
+  showcaseToggle.addEventListener('click', () => { showcasePlaying = !showcasePlaying; syncShowcase(); });
+  document.addEventListener('visibilitychange', syncShowcase);
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) { showcasePlaying = false; syncShowcase(); } });
+  function scrollShowcase(direction) {
+    strip.scrollBy({left: direction * (strip.querySelector('.showcase-card').offsetWidth + 20), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
-  function playHero() {
-    heroVideo.play().catch(updateHeroControls);
-  }
-  function toggleHero() {
-    heroWantsPlayback = heroVideo.paused;
-    if (heroWantsPlayback) playHero(); else heroVideo.pause();
-  }
-  heroToggle.addEventListener('click', toggleHero);
-  heroPlay.addEventListener('click', toggleHero);
-  heroVideo.addEventListener('play', () => { heroWantsPlayback = true; updateHeroControls(); });
-  heroVideo.addEventListener('pause', () => {
-    if (heroAutomaticPause) heroAutomaticPause = false;
-    else heroWantsPlayback = false;
-    updateHeroControls();
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      heroVisible = entries[entries.length - 1].isIntersecting;
-      if (heroVisible && heroWantsPlayback && !document.hidden) playHero();
-      else pauseHero();
-    }, {threshold: 0.1}).observe(heroVideo);
-  } else if (heroWantsPlayback) playHero();
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pauseHero();
-    else if (heroVisible && heroWantsPlayback) playHero();
-  });
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) { heroWantsPlayback = false; pauseHero(); }
-  });
-  document.getElementById('hero-fullscreen').addEventListener('click', () => {
-    const frame = document.querySelector('.cinema-frame');
-    if (frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
-    else if (heroVideo.webkitEnterFullscreen) heroVideo.webkitEnterFullscreen();
-  });
-  updateHeroControls();
+  document.getElementById('showcase-prev').addEventListener('click', () => scrollShowcase(-1));
+  document.getElementById('showcase-next').addEventListener('click', () => scrollShowcase(1));
+  strip.addEventListener('scroll', () => {
+    const end = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 8;
+    document.getElementById('showcase-prev').disabled = strip.scrollLeft < 8;
+    document.getElementById('showcase-next').disabled = end;
+    document.querySelectorAll('.showcase-pages span').forEach((dot,i) => dot.classList.toggle('is-current', i === (end ? 1 : 0)));
+  }, {passive:true});
+  document.getElementById('showcase-prev').disabled = true;
+  syncShowcase();
 
   // Shared keyboard behavior for the demonstration and evaluation tab sets.
   function keyboardTabs(tabs, activate) {
