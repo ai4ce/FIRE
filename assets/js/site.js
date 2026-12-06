@@ -91,8 +91,11 @@
   const pauseAutomatically = video => {
     if (!video.paused) { automaticPauses.add(video); video.pause(); }
   };
+  const loadVideo = video => {
+    if (video.dataset.src) { video.preload = 'metadata'; video.src = video.dataset.src; delete video.dataset.src; video.load(); }
+  };
   const play = video => {
-    if (video.dataset.src) { video.src = video.dataset.src; delete video.dataset.src; video.load(); }
+    loadVideo(video);
     video.play().catch(() => { /* Native controls remain available when autoplay is blocked. */ });
   };
   videos.forEach(video => {
@@ -114,7 +117,7 @@
     });
     activeVideo = document.querySelector(`#${tab.getAttribute('aria-controls')} video`);
     // Load on selection so native controls, duration, and seeking work before playback.
-    if (activeVideo.dataset.src) { activeVideo.src = activeVideo.dataset.src; delete activeVideo.dataset.src; activeVideo.load(); }
+    loadVideo(activeVideo);
     const auto = tab.dataset.demo !== 'bottle' && !reducedMotion.matches;
     wantsPlayback.set(activeVideo, auto);
     if (auto && videoInView) play(activeVideo);
@@ -126,11 +129,12 @@
     new IntersectionObserver(entries => {
       clearTimeout(playTimer);
       videoInView = entries[entries.length - 1].isIntersecting;
+      if (videoInView) loadVideo(activeVideo);
       if (videoInView && wantsPlayback.get(activeVideo) && !document.hidden) {
         playTimer = setTimeout(() => play(activeVideo), 350);
       } else videos.forEach(pauseAutomatically);
     }, { threshold: 0.2 }).observe(document.querySelector('.video-stage'));
-  }
+  } else loadVideo(activeVideo);
   document.addEventListener('visibilitychange', () => {
     clearTimeout(playTimer);
     if (document.hidden) videos.forEach(pauseAutomatically);
