@@ -1,127 +1,119 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
-  <title>FIRE | Functional In-hand Reorientation</title>
-  <meta name="description" content="FIRE learns functional in-hand reorientation from human demonstrations. One policy repositions six tools into functional grasps, with zero-shot transfer to a real robot.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="FIRE — Functional In-hand Reorientation">
-  <meta property="og:description" content="From holding a tool to a functional grasp. Human demonstrations, reference-wise reinforcement learning, and one unified policy.">
-  <meta property="og:image" content="https://ai4ce.github.io/FIRE/assets/images/tools-and-slender-objects.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/site.js" defer></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f8f9fb" name="theme-color"/>
+<title>FIRE | Functional In-hand Reorientation</title>
+<meta content="FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="FIRE — Functional In-hand Reorientation" property="og:title"/>
+<meta content="FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp." property="og:description"/>
+<meta content="https://ai4ce.github.io/FIRE/assets/images/hero-montage.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/fonts/fonts.css" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="assets/js/site.js"></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#overview">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="FIRE home"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M17 1c2 10-6 12-5 19 4-1 6-6 6-9 8 6 13 11 13 17A15 15 0 0 1 1 28C1 19 9 11 17 1Z" fill="currentColor"/><path d="M17 22c0 5-6 6-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11Z" fill="#ffcf91"/></svg><span>FIRE</span></a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#demonstrations">Demonstrations</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a>
-      </nav>
-      <a class="lab-link" href="https://ai4ce.github.io/" target="_blank" rel="noopener noreferrer">AI4CE <span>/ NYU</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
-    </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#demonstrations">Demonstrations</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#deployment">Deployment</a></nav>
-  </header>
-
-  <main>
-    <section class="hero wrap" aria-labelledby="project-title">
-      <p class="eyebrow">Learning dexterity from human demonstrations</p>
-      <h1 id="project-title"><span class="hero-name">FIRE<span class="name-period">.</span></span><span class="hero-title">Functional In-hand Reorientation</span></h1>
-      <div class="authors" aria-label="Authors">
-        <span>Sihang Li</span><span>Jiashu Yu</span><span>Yuhao Gao</span><span>Shengtao Yao</span><span>Yining Zheng</span><span>Boyuan An</span><span>Hongyi Chen</span><span>Zeyu Jiang</span><span>Jitendra Malik</span><span>Haozhi Qi</span><span>Chen Feng</span><span>Jing Zhang</span>
-      </div>
-      <p class="hero-summary">From holding a tool<br class="desktop-break"> to a functional grasp.</p>
-      <p class="hero-description">Human demonstrations. Reference-wise reinforcement learning.<br class="desktop-break"> One policy for functional grasps across six tools.</p>
-      <div class="hero-actions"><a class="button button-dark" href="#demonstrations"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 10 6-10 6Z" fill="currentColor"/></svg>Watch demonstrations</a><a class="button button-light" href="#method">Explore the method</a></div>
-    </section>
-
-    <section id="demonstrations" class="demonstrations wrap" aria-label="Real-world demonstrations">
-      <div class="demo-heading"><span class="eyebrow">Zero-shot sim-to-real</span><span class="demo-context">UR10e arm · WUJI2 hand</span></div>
-      <div class="video-stage">
-        <div id="panel-mixed" class="video-panel" role="tabpanel" aria-labelledby="tab-mixed" tabindex="0">
-          <video id="video-mixed" width="1280" height="720" poster="assets/images/tools-and-slender-objects.jpg" controls muted loop playsinline preload="metadata" data-auto="true" aria-label="Real-world in-hand reorientation of different tools, shown as four separate rollouts"><source src="assets/videos/tools-and-slender-objects.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/videos/tools-and-slender-objects.mp4">Open the video.</a></video>
-        </div>
-        <div id="panel-pliers" class="video-panel" role="tabpanel" aria-labelledby="tab-pliers" tabindex="0" hidden>
-          <video id="video-pliers" width="1280" height="720" poster="assets/images/pliers-reorientation.jpg" controls muted loop playsinline preload="none" data-src="assets/videos/pliers-reorientation.mp4" aria-label="Pliers reorientation from different initial grasps"><a href="assets/videos/pliers-reorientation.mp4">Open the pliers video.</a></video>
-        </div>
-        <div id="panel-flat" class="video-panel" role="tabpanel" aria-labelledby="tab-flat" tabindex="0" hidden>
-          <video id="video-flat" width="1280" height="720" poster="assets/images/flat-object-reorientation.jpg" controls muted loop playsinline preload="none" data-src="assets/videos/flat-object-reorientation.mp4" aria-label="Flat-object reorientation in four real-world rollouts"><a href="assets/videos/flat-object-reorientation.mp4">Open the flat-object video.</a></video>
-        </div>
-        <div id="panel-bottle" class="video-panel" role="tabpanel" aria-labelledby="tab-bottle" tabindex="0" hidden>
-          <video id="video-bottle" width="1280" height="720" poster="assets/images/bottle-shaped-object.jpg" controls muted playsinline preload="none" data-src="assets/videos/bottle-shaped-object.mp4" aria-label="Full-length bottle-shaped object reorientation rollouts"><a href="assets/videos/bottle-shaped-object.mp4">Open the bottle video.</a></video>
-        </div>
-      </div>
-      <div class="demo-tabs" role="tablist" aria-label="Choose a demonstration">
-        <button id="tab-mixed" type="button" class="demo-tab" role="tab" aria-selected="true" aria-controls="panel-mixed" data-demo="mixed"><img src="assets/images/tools-and-slender-objects.jpg" width="1280" height="720" alt=""><span>Different tools<small>29 seconds</small></span></button>
-        <button id="tab-pliers" type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-pliers" tabindex="-1" data-demo="pliers"><img src="assets/images/pliers-reorientation.jpg" width="1280" height="720" alt=""><span>Pliers<small>27 seconds</small></span></button>
-        <button id="tab-flat" type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-flat" tabindex="-1" data-demo="flat"><img src="assets/images/flat-object-reorientation.jpg" width="1280" height="720" alt=""><span>Flat objects<small>18 seconds</small></span></button>
-        <button id="tab-bottle" type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-bottle" tabindex="-1" data-demo="bottle"><img src="assets/images/bottle-shaped-object.jpg" width="1280" height="720" alt=""><span>Bottle shape<small>Full rollouts · 1:41</small></span></button>
-      </div>
-      <p class="caption" id="demo-caption" aria-live="polite">Real-world rollouts across different tool geometries. Four separate real-world rollouts are shown in a four-panel layout. The robot begins with the object already held in its hand.</p>
-      <noscript><p class="caption">Additional demonstrations: <a href="assets/videos/pliers-reorientation.mp4">Pliers</a> · <a href="assets/videos/flat-object-reorientation.mp4">Flat objects</a> · <a href="assets/videos/bottle-shaped-object.mp4">Bottle-shaped object</a>.</p></noscript>
-    </section>
-
-    <section class="metrics wrap" aria-label="Key results">
-      <div class="metric"><p class="metric-value">97.1<span>%</span></p><h2>Simulation success</h2><p>Isaac Lab</p></div>
-      <div class="metric"><p class="metric-value">80.1<span>%</span></p><h2>Sim-to-sim success</h2><p>MuJoCo evaluation</p></div>
-      <div class="metric"><p class="metric-value accent">71.7<span>%</span></p><h2>Real-world success</h2><p>Zero-shot transfer · 60 trials</p></div>
-    </section>
-
-    <section id="overview" class="section overview-section">
-      <div class="wrap">
-        <div class="section-intro"><div><p class="eyebrow">The task</p><h2>Holding a tool is<br>only the beginning.</h2></div><div class="intro-copy"><p>A tool can be securely held and still be difficult to use. A marker needs a writing grip; pliers need the right finger placement. Functional in-hand reorientation changes the relationship between the hand and the object, without putting the object down.</p><p>FIRE learns these contact-rich motions from <strong>76 human demonstrations of six tools</strong>, then brings them together in one policy.</p></div></div>
-        <figure class="paper-figure teaser-figure"><button class="figure-expand" type="button" data-image="assets/images/teaser.png" data-alt="Real-world sequences for pliers, marker, wrench, and spray bottle from initial to functional grasps" aria-label="Enlarge the functional grasp sequences"><img src="assets/images/teaser.png" alt="Sequences showing the hand reorienting pliers, a marker, a wrench, and a spray bottle from initial grasps to functional grasps" width="2400" height="1249" loading="lazy" decoding="async"><span class="expand-label">View full size</span></button><figcaption class="caption">Different contact sequences lead to task-specific final grasps. The experiments use 3D-printed objects with the geometries of everyday tools.</figcaption></figure>
-        <div class="abstract-block"><h3>Abstract</h3><p>When humans pick up a tool, they often reposition it within the hand before using it. FIRE learns this skill—functional in-hand reorientation—from human demonstrations. Its teacher–specialist–generalist framework first turns retargeted demonstrations into physically feasible motions, then trains and refines a specialist for each demonstration, and finally distills these specialists into one unified policy. The deployed policy uses robot and object observations together with object identity, without reference trajectories or explicit goals. Across six tools, it achieves 97.1% success in the training simulator, 80.1% in a second simulator, and 71.7% on a real arm–hand system through zero-shot transfer.</p></div>
-      </div>
-    </section>
-
-    <section id="method" class="section method-section">
-      <div class="wrap">
-        <div class="section-heading"><p class="eyebrow">Teacher · Specialist · Generalist</p><h2>Specialize each motion.<br>Bring the skills together.</h2><p class="section-lead">A shared teacher makes human motions physically feasible.<br class="desktop-break"> Specialists refine them. A single generalist executes them.</p></div>
-        <figure class="paper-figure method-figure"><button class="figure-expand" type="button" data-image="assets/images/method-overview.png" data-alt="FIRE's teacher–specialist–generalist framework" aria-label="Enlarge the FIRE method overview"><img src="assets/images/method-overview.png" alt="Human demonstrations are retargeted, realized by a residual RL teacher, refined by reference-wise specialists, and distilled into one generalist for zero-shot real-world deployment" width="2400" height="627" loading="lazy" decoding="async"><span class="expand-label">View full size</span></button></figure>
-        <div class="method-steps">
-          <article><div class="step-label"><span class="stage-symbol">T</span><h3>Make motion feasible</h3></div><p>A shared residual RL teacher tracks retargeted demonstrations in simulation, adapting wrist and finger motions to contact dynamics.</p><span class="step-note">Human motion → feasible robot motion</span></article>
-          <article><div class="step-label"><span class="stage-symbol">S</span><h3>Refine each reference</h3></div><p>One specialist per demonstration imitates the teacher, then improves through RL from perturbed hand–object states using deployable observations.</p><span class="step-note">Imitation + reference-wise RL</span></article>
-          <article><div class="step-label"><span class="stage-symbol">G</span><h3>Unify the behaviors</h3></div><p>Multi-specialist distillation produces one policy for all six tools. Inference requires no reference trajectory, motion phase, or explicit goal.</p><span class="step-note">Many specialists → one generalist</span></article>
-        </div>
-        <p class="method-takeaway">Demonstrations guide training.<br><strong>The deployed policy acts without them.</strong></p>
-      </div>
-    </section>
-
-    <section id="results" class="section results-section">
-      <div class="wrap">
-        <div class="section-intro"><div><p class="eyebrow">Evaluation</p><h2>One policy.<br>Six different tools.</h2></div><div class="intro-copy"><p>All policies are trained in Isaac Lab. FIRE transfers to MuJoCo and to the real robot without additional training or fine-tuning.</p><p>Explore FIRE’s success rate on each tool across the three evaluation settings.</p></div></div>
-        <div class="results-controls" role="tablist" aria-label="Evaluation setting"><button id="setting-sim" role="tab" aria-selected="true" aria-controls="results-panel" data-setting="sim" type="button">Simulation</button><button id="setting-transfer" role="tab" aria-selected="false" aria-controls="results-panel" data-setting="transfer" tabindex="-1" type="button">Sim-to-sim</button><button id="setting-real" role="tab" aria-selected="false" aria-controls="results-panel" data-setting="real" tabindex="-1" type="button">Real world</button></div>
-        <div id="results-panel" class="results-panel" role="tabpanel" aria-labelledby="setting-sim" tabindex="0">
-          <div class="results-bars"><div class="chart-heading"><h3 id="setting-name">Isaac Lab</h3><span>Success rate (%)</span></div>
-            <div id="tool-bars">
-              <div class="bar-row"><span class="bar-label">Phone</span><span class="bar-track"><span class="bar-fill" style="--value:99.9%"></span></span><span class="bar-value">99.9%</span></div>
-              <div class="bar-row"><span class="bar-label">Marker</span><span class="bar-track"><span class="bar-fill" style="--value:100%"></span></span><span class="bar-value">100.0%</span></div>
-              <div class="bar-row"><span class="bar-label">Scissors</span><span class="bar-track"><span class="bar-fill" style="--value:90.7%"></span></span><span class="bar-value">90.7%</span></div>
-              <div class="bar-row"><span class="bar-label">Spray bottle</span><span class="bar-track"><span class="bar-fill" style="--value:99.2%"></span></span><span class="bar-value">99.2%</span></div>
-              <div class="bar-row"><span class="bar-label">Pliers</span><span class="bar-track"><span class="bar-fill" style="--value:92.8%"></span></span><span class="bar-value">92.8%</span></div>
-              <div class="bar-row"><span class="bar-label">Wrench</span><span class="bar-track"><span class="bar-fill" style="--value:100%"></span></span><span class="bar-value">100.0%</span></div>
-            </div><div class="bar-axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
-          </div>
-          <aside class="results-summary"><p class="eyebrow" id="result-average-label">Average across tools</p><p class="result-total" id="result-total">97.1<span>%</span></p><p class="result-method">FIRE</p><div class="comparison"><a href="https://jiashunwang.github.io/GfR/" target="_blank" rel="noopener noreferrer" title="Generalizing from References">GfR baseline ↗</a><strong id="baseline-total">76.2%</strong></div><p class="comparison-gain" id="result-gain">+20.9 percentage points</p><p class="result-context" id="result-context">In-domain evaluation in the training simulator.</p></aside>
-        </div>
-        <p id="results-description" class="caption" aria-live="polite">Simulation evaluation starts from demonstrated initial grasps; success is averaged within each tool, then across tools. GfR (Generalizing from References) is adapted to the same task.</p>
-        <div class="insight-block"><div class="insight-copy"><p class="eyebrow">Why specialists?</p><h3>Refinement makes<br>the difference.</h3><p>At the full demonstration library, direct teacher-to-generalist distillation reaches 50.2%. Introducing specialists without RL gives 49.7%. Refining the reference-wise specialists before distillation lifts success to <strong>97.1%</strong>.</p><p class="caption">Ablation: Isaac Lab, in-domain success. Each row is the final unified policy.</p></div><div class="ablation-chart" aria-label="Ablation success rates: direct distillation 50.2 percent, reference-wise specialists without RL 49.7 percent, object-wise specialists with RL 66.0 percent, FIRE 97.1 percent"><div class="ablation-row"><div><span>Direct distillation</span><strong>50.2%</strong></div><span class="ablation-track"><span style="--value:50.2%"></span></span></div><div class="ablation-row"><div><span>Reference-wise specialists, no RL</span><strong>49.7%</strong></div><span class="ablation-track"><span style="--value:49.7%"></span></span></div><div class="ablation-row"><div><span>Object-wise specialists + RL</span><strong>66.0%</strong></div><span class="ablation-track"><span style="--value:66%"></span></span></div><div class="ablation-row ours"><div><span>FIRE · Reference-wise specialists + RL</span><strong>97.1%</strong></div><span class="ablation-track"><span style="--value:97.1%"></span></span></div></div></div>
-      </div>
-    </section>
-
-    <section id="deployment" class="section deployment-section"><div class="wrap"><div class="deployment-heading"><div><p class="eyebrow">From simulation to the real world</p><h2>Learn in simulation.<br>Reorient on the robot.</h2></div><p>A unified policy runs at 30 Hz on a UR10e arm with a 20-joint WUJI2 hand. Four cameras and FoundationPose estimate object pose. Motion capture is used to collect demonstrations, not during deployment.</p></div><figure class="paper-figure setup-figure"><button type="button" class="figure-expand" data-image="assets/images/realworld-setup.png" data-alt="The experimental system and human demonstration capture setup" aria-label="Enlarge the real-world system"><img src="assets/images/realworld-setup.png" alt="Real-world arm–hand system, demonstration capture equipment, and the six printed tools used in the experiments" width="1913" height="1062" loading="lazy" decoding="async"><span class="expand-label">View full size</span></button><figcaption class="caption">The evaluation starts with an operator placing the object in an initial grasp. Ten trials are evaluated per tool, for 60 real-world trials in total.</figcaption></figure><div class="scope-note"><h3>Scope and next steps</h3><p>FIRE learns to reorient the demonstrated tools into functional grasps. Generalization to unseen tools and substantially different initial grasps remains limited. Accurate object pose estimation and per-demonstration training are still required; broader grasp distributions and force-intensive tool use remain future work.</p></div></div></section>
-  </main>
-
-  <footer class="site-footer"><div class="wrap footer-main"><a class="footer-title" href="#top">FIRE<span>.</span></a><p>Functional In-hand Reorientation</p><a class="footer-lab" href="https://ai4ce.github.io/" target="_blank" rel="noopener noreferrer">AI4CE Lab · New York University</a></div><div class="wrap footer-bottom"><p>Website design and interaction references: <a href="https://louis-leee.github.io/FLoRe/" target="_blank" rel="noopener noreferrer">FLoRe</a>, <a href="https://ai4ce.github.io/CRAG/" target="_blank" rel="noopener noreferrer">CRAG</a>, and <a href="https://ai4ce.github.io/GARF/" target="_blank" rel="noopener noreferrer">GARF</a>.</p><a href="#top">Back to top</a></div></footer>
-
-  <dialog id="figure-dialog" aria-label="Expanded research figure"><form method="dialog"><button class="dialog-close" aria-label="Close expanded figure">Close <span aria-hidden="true">×</span></button></form><div class="dialog-scroll"><img id="expanded-figure" alt=""></div><p>Scroll to inspect the full-resolution figure.</p></dialog>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a aria-label="FIRE home" class="wordmark" href="#top"><svg aria-hidden="true" viewbox="0 0 32 40"><path d="M17 1c2 10-6 12-5 19 4-1 6-6 6-9 8 6 13 11 13 17A15 15 0 0 1 1 28C1 19 9 11 17 1Z" fill="currentColor"></path><path d="M17 22c0 5-6 6-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11Z" fill="#ffcf91"></path></svg><span>FIRE</span></a>
+<nav aria-label="Main navigation" class="desktop-nav">
+<a href="#demonstrations">Demonstrations</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a>
+</nav>
+<a class="lab-link" href="https://ai4ce.github.io/" rel="noopener noreferrer" target="_blank">AI4CE <span>/ NYU</span></a>
+<button aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button"><span></span><span></span></button>
+</div>
+<nav aria-label="Mobile navigation" class="mobile-nav" hidden="" id="mobile-nav"><a href="#demonstrations">Demonstrations</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#deployment">Deployment</a></nav>
+</header>
+<main>
+<section aria-labelledby="project-title" class="hero-cinema">
+<div class="cinema-heading"><h1 id="project-title"><span class="cinema-name">FIRE<span>.</span></span><span class="cinema-title">Functional In-hand<br/>Reorientation</span></h1><p class="eyebrow">Zero-shot sim-to-real</p></div>
+<div class="cinema-frame"><video aria-label="Real-world functional in-hand reorientation" height="720" id="hero-video" loop="" muted="" playsinline="" poster="assets/images/hero-montage.jpg" preload="auto" width="1280"><source src="assets/videos/hero-montage.mp4" type="video/mp4"/></video>
+<div aria-hidden="true" class="cinema-labels"><span>Pliers</span><span>Marker</span><span>Phone</span><span>Spray bottle</span></div>
+<button aria-label="Play video" class="hero-play" id="hero-play" type="button"><span aria-hidden="true" class="play-glyph">▶</span></button>
+</div>
+<div class="cinema-toolbar"><span>UR10e arm · WUJI2 hand</span><div><button aria-controls="hero-video" id="hero-toggle" type="button">Play</button><a href="#demonstrations">Full videos ↘</a><button id="hero-fullscreen" type="button">Full screen ↗</button></div></div>
+</section>
+<section aria-label="Project authors" class="project-info wrap"><div aria-label="Authors" class="authors">
+<span>Sihang Li</span><span>Jiashu Yu</span><span>Yuhao Gao</span><span>Shengtao Yao</span><span>Yining Zheng</span><span>Boyuan An</span><span>Hongyi Chen</span><span>Zeyu Jiang</span><span>Jitendra Malik</span><span>Haozhi Qi</span><span>Chen Feng</span><span>Jing Zhang</span>
+</div><p class="project-definition">Bringing a held object from a general initial grasp to its functional grasp.</p><a class="button button-light" href="#method">Methodology ↓</a></section>
+<section aria-label="Real-world demonstrations" class="demonstrations wrap" id="demonstrations">
+<div class="demo-heading"><span class="eyebrow">Real-world deployment</span><span class="demo-context">UR10e arm · WUJI2 hand</span></div>
+<div class="video-stage">
+<div aria-labelledby="tab-mixed" class="video-panel" id="panel-mixed" role="tabpanel" tabindex="0">
+<video aria-label="Real-world functional in-hand reorientation" controls="" data-src="assets/videos/tools-and-slender-objects.mp4" height="720" id="video-mixed" loop="" muted="" playsinline="" poster="assets/images/tools-and-slender-objects.jpg" preload="none" width="1280">Your browser does not support embedded video. <a href="assets/videos/tools-and-slender-objects.mp4">Open the video.</a></video>
+</div>
+<div aria-labelledby="tab-pliers" class="video-panel" hidden="" id="panel-pliers" role="tabpanel" tabindex="0">
+<video aria-label="Real-world functional in-hand reorientation" controls="" data-src="assets/videos/pliers-reorientation.mp4" height="720" id="video-pliers" loop="" muted="" playsinline="" poster="assets/images/pliers-reorientation.jpg" preload="none" width="1280"><a href="assets/videos/pliers-reorientation.mp4">Open the pliers video.</a></video>
+</div>
+<div aria-labelledby="tab-flat" class="video-panel" hidden="" id="panel-flat" role="tabpanel" tabindex="0">
+<video aria-label="Real-world functional in-hand reorientation" controls="" data-src="assets/videos/flat-object-reorientation.mp4" height="720" id="video-flat" loop="" muted="" playsinline="" poster="assets/images/flat-object-reorientation.jpg" preload="none" width="1280"><a href="assets/videos/flat-object-reorientation.mp4">Open the flat-object video.</a></video>
+</div>
+<div aria-labelledby="tab-bottle" class="video-panel" hidden="" id="panel-bottle" role="tabpanel" tabindex="0">
+<video aria-label="Real-world functional in-hand reorientation" controls="" data-src="assets/videos/bottle-shaped-object.mp4" height="720" id="video-bottle" muted="" playsinline="" poster="assets/images/bottle-shaped-object.jpg" preload="none" width="1280"><a href="assets/videos/bottle-shaped-object.mp4">Open the bottle video.</a></video>
+</div>
+</div>
+<div aria-label="Choose a demonstration" class="demo-tabs" role="tablist">
+<button aria-controls="panel-mixed" aria-selected="true" class="demo-tab" data-demo="mixed" id="tab-mixed" role="tab" type="button"><img alt="" height="720" src="assets/images/tools-and-slender-objects.jpg" width="1280"/><span>Real-world<small>29 seconds</small></span></button>
+<button aria-controls="panel-pliers" aria-selected="false" class="demo-tab" data-demo="pliers" id="tab-pliers" role="tab" tabindex="-1" type="button"><img alt="" height="720" src="assets/images/pliers-reorientation.jpg" width="1280"/><span>Pliers<small>27 seconds</small></span></button>
+<button aria-controls="panel-flat" aria-selected="false" class="demo-tab" data-demo="flat" id="tab-flat" role="tab" tabindex="-1" type="button"><img alt="" height="720" src="assets/images/flat-object-reorientation.jpg" width="1280"/><span>Phone<small>18 seconds</small></span></button>
+<button aria-controls="panel-bottle" aria-selected="false" class="demo-tab" data-demo="bottle" id="tab-bottle" role="tab" tabindex="-1" type="button"><img alt="" height="720" src="assets/images/bottle-shaped-object.jpg" width="1280"/><span>Spray bottle<small>1:41</small></span></button>
+</div>
+<p aria-live="polite" class="caption" id="demo-caption">FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp.</p>
+<noscript><p class="caption">Videos: <a href="assets/videos/tools-and-slender-objects.mp4">Real-world</a> · <a href="assets/videos/pliers-reorientation.mp4">Pliers</a> · <a href="assets/videos/flat-object-reorientation.mp4">Phone</a> · <a href="assets/videos/bottle-shaped-object.mp4">Spray bottle</a>.</p></noscript>
+</section>
+<section aria-label="Key results" class="metrics wrap">
+<div class="metric"><p class="metric-value">97.1<span>%</span></p><h2>Evaluation in simulation</h2><p>Isaac Lab</p></div>
+<div class="metric"><p class="metric-value">80.1<span>%</span></p><h2>Sim-to-sim evaluation</h2><p>MuJoCo</p></div>
+<div class="metric"><p class="metric-value accent">71.7<span>%</span></p><h2>Zero-shot sim-to-real</h2><p>Real-world deployment</p></div>
+</section>
+<section class="section overview-section" id="overview">
+<div class="wrap">
+<div class="section-intro"><div><p class="eyebrow">Introduction</p><h2>Functional in-hand reorientation</h2></div><div class="intro-copy"><p>When a dexterous hand picks up a tool, it rarely holds it the way the tool is used: a spray bottle is gripped around its body with no finger on the trigger, a marker like a stick rather than in a writing grip.</p><p>Humans fix this without putting the tool down: the fingers walk over the object until the hand holds a <em>functional grasp</em>, the hand–object relation that using the tool requires.</p></div></div>
+<figure class="paper-figure teaser-figure"><button aria-label="Enlarge the functional grasp sequences" class="figure-expand" data-alt="FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp." data-image="assets/images/teaser.png" type="button"><img alt="FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp." decoding="async" height="1249" loading="lazy" src="assets/images/teaser.png" width="2400"/><span class="expand-label">View full size</span></button><figcaption class="caption">FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp. Transferred zero-shot from simulation, FIRE can reorient pliers, a marker, a wrench and a spray bottle on a UR10e arm and dexterous hand in the real world. Each row is one rollout, left to right: the black dot marks the initial grasp, the orange dot the functional grasp.</figcaption></figure>
+<div class="abstract-block"><h3>Abstract</h3><p>When picking up a tool, humans naturally reposition it within their hand to achieve a functional grasp through in-hand manipulation, a dexterous skill we call functional in-hand reorientation. To replicate this challenging skill for robotic hands, we propose FIRE, a scalable teacher–specialist–generalist framework that learns the skill from human demonstrations and generalizes a single policy across diverse objects and initial grasps. FIRE first retargets human demonstrations to the robot hand and employs a residual teacher trained via reinforcement learning (RL) to realize physically feasible motions in simulation. It then trains a reference-wise RL specialist for each demonstration, followed by PPO refinement from perturbed initial states, using only deployable observations. Finally, all specialists are distilled into a unified generalist policy that requires no reference trajectories at inference time. In simulation, this unified generalist policy brings six tools from the demonstrated initial grasps to their functional grasps with 97.1% success, and with 80.1% in sim-to-sim evaluation. On a real-world robotic arm–hand system, FIRE achieves a 71.7% success rate through zero-shot sim-to-real transfer.</p></div>
+</div>
+</section>
+<section class="section method-section" id="method">
+<div class="wrap">
+<div class="section-heading"><p class="eyebrow">Methodology</p><h2>Teacher–specialist–generalist framework</h2><p class="section-lead">Human demonstrations (Mocap and a data glove) are retargeted into reference motions.</p></div>
+<figure class="paper-figure method-figure"><button aria-label="Enlarge the FIRE method overview" class="figure-expand" data-alt="Overview of FIRE." data-image="assets/images/method-overview.png" type="button"><img alt="Overview of FIRE." decoding="async" height="627" loading="lazy" src="assets/images/method-overview.png" width="2400"/><span class="expand-label">View full size</span></button></figure>
+<div class="method-steps">
+<article><div class="step-label"><span class="stage-symbol">T</span><h3>Physical Motion Realization by Residual Teacher</h3></div><p>FIRE first retargets human demonstrations to the robot hand and employs a residual teacher trained via reinforcement learning (RL) to realize physically feasible motions in simulation.</p></article>
+<article><div class="step-label"><span class="stage-symbol">S</span><h3>Reference-wise Policy Specialization</h3></div><p>It then trains a reference-wise RL specialist for each demonstration, followed by PPO refinement from perturbed initial states, using only deployable observations.</p></article>
+<article><div class="step-label"><span class="stage-symbol">G</span><h3>Unified Policy Consolidation</h3></div><p>Finally, all specialists are distilled into a unified generalist policy that requires no reference trajectories at inference time.</p></article>
+</div>
+</div>
+</section>
+<section class="section results-section" id="results">
+<div class="wrap">
+<div class="section-intro"><div><p class="eyebrow">Experiments</p><h2>Experimental Results</h2></div><div class="intro-copy"><p>Among methods leveraging reference motions, FIRE consistently outperforms all baselines across all six objects in both simulators, achieving 97.1% in Isaac and 80.1% after sim-to-sim transfer to MuJoCo, surpassing the strongest baseline, GfR, by 20.9 and 17.6 percentage points, respectively.</p></div></div>
+<div aria-label="Evaluation setting" class="results-controls" role="tablist"><button aria-controls="results-panel" aria-selected="true" data-setting="sim" id="setting-sim" role="tab" type="button">Simulation</button><button aria-controls="results-panel" aria-selected="false" data-setting="transfer" id="setting-transfer" role="tab" tabindex="-1" type="button">Sim-to-sim</button><button aria-controls="results-panel" aria-selected="false" data-setting="real" id="setting-real" role="tab" tabindex="-1" type="button">Real world</button></div>
+<div aria-labelledby="setting-sim" class="results-panel" id="results-panel" role="tabpanel" tabindex="0">
+<div class="results-bars"><div class="chart-heading"><h3 id="setting-name">Isaac Lab</h3><span>Success rate (%)</span></div>
+<div id="tool-bars">
+<div class="bar-row"><span class="bar-label">Phone</span><span class="bar-track"><span class="bar-fill" style="--value:99.9%"></span></span><span class="bar-value">99.9%</span></div>
+<div class="bar-row"><span class="bar-label">Marker</span><span class="bar-track"><span class="bar-fill" style="--value:100%"></span></span><span class="bar-value">100.0%</span></div>
+<div class="bar-row"><span class="bar-label">Scissors</span><span class="bar-track"><span class="bar-fill" style="--value:90.7%"></span></span><span class="bar-value">90.7%</span></div>
+<div class="bar-row"><span class="bar-label">Spray bottle</span><span class="bar-track"><span class="bar-fill" style="--value:99.2%"></span></span><span class="bar-value">99.2%</span></div>
+<div class="bar-row"><span class="bar-label">Pliers</span><span class="bar-track"><span class="bar-fill" style="--value:92.8%"></span></span><span class="bar-value">92.8%</span></div>
+<div class="bar-row"><span class="bar-label">Wrench</span><span class="bar-track"><span class="bar-fill" style="--value:100%"></span></span><span class="bar-value">100.0%</span></div>
+</div><div aria-hidden="true" class="bar-axis"><span>0</span><span>50</span><span>100</span></div>
+</div>
+<aside class="results-summary"><p class="eyebrow" id="result-average-label">Avg.</p><p class="result-total" id="result-total">97.1<span>%</span></p><p class="result-method">FIRE</p><div class="comparison"><a href="https://jiashunwang.github.io/GfR/" rel="noopener noreferrer" target="_blank" title="Generalizing from References">GfR ↗</a><strong id="baseline-total">76.2%</strong></div><p class="result-context" id="result-context">Evaluation in simulation.</p></aside>
+</div>
+<p aria-live="polite" class="caption" id="results-description">We report mean success rates across objects, averaging demonstrations within each object.</p>
+<div class="insight-block"><div class="insight-copy"><p class="eyebrow">Ablation study</p><h3>Reference-wise RL</h3><p>Without RL refinement, introducing specialists alone provides no improvement over direct distillation (I–III). Object-wise RL refinement (IV) improves the Isaac ID success rate to 66.0%, while reference-wise RL refinement further increases it to 97.1%.</p><p class="caption">Isaac ID success rate (%)</p></div><div aria-label="Ablation study" class="ablation-chart"><div class="ablation-row"><div><span>direct distillation (I)</span><strong>50.2%</strong></div><span class="ablation-track"><span style="--value:50.2%"></span></span></div><div class="ablation-row"><div><span>object-wise (II) specialization without RL</span><strong>45.9%</strong></div><span class="ablation-track"><span style="--value:45.9%"></span></span></div><div class="ablation-row"><div><span>reference-wise (III) specialization without RL</span><strong>49.7%</strong></div><span class="ablation-track"><span style="--value:49.7%"></span></span></div><div class="ablation-row"><div><span>object-wise specialization with RL (IV)</span><strong>66.0%</strong></div><span class="ablation-track"><span style="--value:66%"></span></span></div><div class="ablation-row ours"><div><span>FIRE</span><strong>97.1%</strong></div><span class="ablation-track"><span style="--value:97.1%"></span></span></div></div></div>
+</div>
+</section>
+<section class="section deployment-section" id="deployment"><div class="wrap"><div class="deployment-heading"><div><p class="eyebrow">Zero-shot Sim-to-real</p><h2>Real-world deployment</h2></div><p>The single unified generalist runs at 30 Hz on a UR10e arm with a 20-joint WUJI2 hand; FoundationPose on four cameras gives the object pose.</p></div><figure class="paper-figure setup-figure"><button aria-label="Enlarge the real-world system" class="figure-expand" data-alt="Real-world settings. Data collection system. The six 3D-printed objects." data-image="assets/images/realworld-setup.png" type="button"><img alt="Real-world settings. Data collection system. The six 3D-printed objects." decoding="async" height="1062" loading="lazy" src="assets/images/realworld-setup.png" width="1913"/><span class="expand-label">View full size</span></button><figcaption class="caption">(a) Real-world settings. (b) Data collection system: Mocap is used only for data collection, not for policy rollout. (c) The six 3D-printed objects.</figcaption></figure><div class="scope-note"><h3>Limitations</h3><p>While FIRE scales across demonstrated objects and motions, its generalization to unseen objects and substantially different initial grasps remains limited. Its reliance on accurate object pose estimation and per-reference training also introduces perceptual and computational challenges. Extending FIRE to broader grasp distributions and force-intensive tool use remains future work.</p></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-main"><a class="footer-title" href="#top">FIRE<span>.</span></a><p>Functional In-hand Reorientation</p><a class="footer-lab" href="https://ai4ce.github.io/" rel="noopener noreferrer" target="_blank">AI4CE Lab · New York University</a></div><div class="wrap footer-bottom"><p>Website design and interaction references: <a href="https://louis-leee.github.io/FLoRe/" rel="noopener noreferrer" target="_blank">FLoRe</a>, <a href="https://ai4ce.github.io/CRAG/" rel="noopener noreferrer" target="_blank">CRAG</a>, and <a href="https://ai4ce.github.io/GARF/" rel="noopener noreferrer" target="_blank">GARF</a>.</p><a href="#top">Back to top</a></div></footer>
+<dialog aria-label="Expanded research figure" id="figure-dialog"><form method="dialog"><button aria-label="Close expanded figure" class="dialog-close">Close <span aria-hidden="true">×</span></button></form><div class="dialog-scroll"><img alt="" id="expanded-figure"/></div><p>Scroll to inspect the full-resolution figure.</p></dialog>
 </body>
 </html>

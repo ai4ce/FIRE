@@ -14,6 +14,57 @@
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+  // A single precomposed real-robot video keeps all four panels in sync.
+  const heroVideo = document.getElementById('hero-video');
+  const heroToggle = document.getElementById('hero-toggle');
+  const heroPlay = document.getElementById('hero-play');
+  let heroWantsPlayback = !reducedMotion.matches;
+  let heroVisible = true;
+  let heroAutomaticPause = false;
+  function updateHeroControls() {
+    heroToggle.textContent = heroVideo.paused ? 'Play' : 'Pause';
+    heroToggle.setAttribute('aria-label', heroVideo.paused ? 'Play video' : 'Pause video');
+    heroPlay.hidden = !heroVideo.paused;
+  }
+  function pauseHero() {
+    if (!heroVideo.paused) { heroAutomaticPause = true; heroVideo.pause(); }
+  }
+  function playHero() {
+    heroVideo.play().catch(updateHeroControls);
+  }
+  function toggleHero() {
+    heroWantsPlayback = heroVideo.paused;
+    if (heroWantsPlayback) playHero(); else heroVideo.pause();
+  }
+  heroToggle.addEventListener('click', toggleHero);
+  heroPlay.addEventListener('click', toggleHero);
+  heroVideo.addEventListener('play', () => { heroWantsPlayback = true; updateHeroControls(); });
+  heroVideo.addEventListener('pause', () => {
+    if (heroAutomaticPause) heroAutomaticPause = false;
+    else heroWantsPlayback = false;
+    updateHeroControls();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      heroVisible = entries[entries.length - 1].isIntersecting;
+      if (heroVisible && heroWantsPlayback && !document.hidden) playHero();
+      else pauseHero();
+    }, {threshold: 0.1}).observe(heroVideo);
+  } else if (heroWantsPlayback) playHero();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseHero();
+    else if (heroVisible && heroWantsPlayback) playHero();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) { heroWantsPlayback = false; pauseHero(); }
+  });
+  document.getElementById('hero-fullscreen').addEventListener('click', () => {
+    const frame = document.querySelector('.cinema-frame');
+    if (frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
+    else if (heroVideo.webkitEnterFullscreen) heroVideo.webkitEnterFullscreen();
+  });
+  updateHeroControls();
+
   // Shared keyboard behavior for the demonstration and evaluation tab sets.
   function keyboardTabs(tabs, activate) {
     tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
@@ -36,12 +87,7 @@
   const automaticPauses = new WeakSet();
   let videoInView = false;
   let playTimer;
-  const captions = {
-    mixed: 'Real-world rollouts across different tool geometries. Four separate real-world rollouts are shown in a four-panel layout. The robot begins with the object already held in its hand.',
-    pliers: 'Pliers reorientation from different initial grasps. The four panels show real-world rollouts, including operator placement at the beginning of some sequences.',
-    flat: 'Real-world reorientation of flat objects. These rollouts show the fingers changing contact while the object remains within the hand.',
-    bottle: 'Full-length rollouts with a bottle-shaped object. Press play to inspect the complete 1 minute 41 second recording; this clip does not start automatically.'
-  };
+  const captions = Object.fromEntries(["mixed", "pliers", "flat", "bottle"].map(key => [key, 'FIRE learns functional in-hand reorientation from human demonstrations: a reference-free policy turns a held tool from a demonstrated initial grasp into the functional grasp.']));
   const pauseAutomatically = video => {
     if (!video.paused) { automaticPauses.add(video); video.pause(); }
   };
@@ -98,9 +144,9 @@
 
   // Values transcribed from the manuscript's comparison and real-world evaluation tables.
   const results = {
-    sim: { name: 'Isaac Lab', values: [99.9, 100, 90.7, 99.2, 92.8, 100], mean: 97.1, baseline: 76.2, context: 'In-domain evaluation in the training simulator.', note: 'Simulation evaluation starts from demonstrated initial grasps; success is averaged within each tool, then across tools. GfR (Generalizing from References) is adapted to the same task.' },
-    transfer: { name: 'MuJoCo · sim-to-sim', values: [93.3, 67.4, 72.1, 67.5, 85.4, 95.2], mean: 80.1, baseline: 62.5, context: 'Transfer to a second simulator without additional training.', note: 'Policies trained in Isaac Lab are evaluated in MuJoCo without retraining. Success is averaged across the six tools.' },
-    real: { name: 'Real robot · zero-shot', values: [100, 50, 40, 70, 80, 90], mean: 71.7, baseline: 36.7, context: '43 successful trials out of 60, with no real-robot fine-tuning.', note: 'Ten trials per tool on the UR10e–WUJI2 system, using 3D-printed objects. The operator places each object in its initial grasp; the policy then performs the reorientation.' }
+    sim: { name: 'Isaac Lab', values: [99.9, 100, 90.7, 99.2, 92.8, 100], mean: 97.1, baseline: 76.2, context: 'Evaluation in simulation.', note: 'We report mean success rates across objects, averaging demonstrations within each object.' },
+    transfer: { name: 'MuJoCo', values: [93.3, 67.4, 72.1, 67.5, 85.4, 95.2], mean: 80.1, baseline: 62.5, context: 'sim-to-sim transferability', note: 'All policies are trained in Isaac Lab with physics randomization and external perturbations, and evaluated in both Isaac Lab and MuJoCo to assess sim-to-sim transferability.' },
+    real: { name: 'Real-world deployment', values: [100, 50, 40, 70, 80, 90], mean: 71.7, baseline: 36.7, context: 'conducting ten trials per object.', note: 'We deploy a single unified FIRE policy trained entirely in simulation on the real robot without real-world training data or fine-tuning, conducting ten trials per object.' }
   };
   const settingTabs = [...document.querySelectorAll('[data-setting]')];
   function chooseSetting(tab) {
@@ -115,7 +161,6 @@
     const total = document.getElementById('result-total');
     total.replaceChildren(document.createTextNode(data.mean.toFixed(1)), Object.assign(document.createElement('span'), {textContent: '%'}));
     document.getElementById('baseline-total').textContent = `${data.baseline.toFixed(1)}%`;
-    document.getElementById('result-gain').textContent = `+${(data.mean - data.baseline).toFixed(1)} percentage points`;
     document.getElementById('result-context').textContent = data.context;
     document.getElementById('results-description').textContent = data.note;
   }

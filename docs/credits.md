@@ -5,6 +5,9 @@ Layout and interaction references requested by the project owner:
 - [FLoRe](https://louis-leee.github.io/FLoRe/): restrained typography, a video-led research narrative, and viewport-aware media.
 - [CRAG](https://ai4ce.github.io/CRAG/): research-page organization and demonstration selection.
 - [GARF](https://ai4ce.github.io/GARF/): concise presentation of methods and experimental results.
+- [DexMimic](https://zhexiluo.github.io/DexMimic/): a viewport-sized opening presentation.
+- [HATO](https://toruowo.github.io/hato/): large selectable robot videos before the long explanation.
+- [UMI](https://umi-gripper.github.io/): demonstration media before the abstract.
 
 The HTML, stylesheet, and interactions in this repository are an independent implementation. The reference sites' research videos, models, and figures are not redistributed here.
 

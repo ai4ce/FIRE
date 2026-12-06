@@ -25,9 +25,11 @@ For a portable website-only bundle, run `python3 scripts/build.py`. This creates
 - `index.html`: authors, narrative, initial chart values, and figures.
 - `assets/js/site.js`: the three evaluation datasets, video captions, and interactions. Keep the initial HTML values synchronized with the simulation dataset.
 - `assets/css/style.css`: responsive layout and appearance.
-- `assets/videos/`: the four supplied silent real-world recordings, with fast-start metadata for playback.
+- `assets/videos/`: the four supplied silent real-world recordings plus a 12-second four-panel hero montage, all with fast-start metadata for playback.
 - `assets/images/`: video posters and exported research figures.
 
-The video selector loads clips on demand. Off-screen videos pause. Reduced-motion preferences disable automatic playback, and the longest clip requires manual playback. Research figures open in a keyboard-accessible full-size viewer.
+The first screen immediately plays one lightweight montage of pliers, marker, phone, and spray-bottle rollouts. Authors and manuscript text follow the video. The full-video selector loads clips on demand. Off-screen videos pause. Reduced-motion preferences disable automatic playback, and the longest clip requires manual playback. Research figures open in a keyboard-accessible full-size viewer.
 
 See [content notes](docs/content-notes.md) and [credits](docs/credits.md).
+
+Research headings, paragraphs, and captions use manuscript sentences or labels, with only LaTeX rendering and typographic normalization. Interface controls and media metadata are separate from research copy. The manuscript’s future code-release sentence is omitted.
