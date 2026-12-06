@@ -1,0 +1,26 @@
+/* Local variable fonts. See OFL-Inter.txt and OFL-Newsreader.txt for licenses. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./inter.woff2") format("woff2");
+}
+
+/* The Latin Inter subset needs this additional dagger glyph for author notes. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./inter-dagger.woff2") format("woff2");
+  unicode-range: U+2020;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./newsreader.woff2") format("woff2");
+}
